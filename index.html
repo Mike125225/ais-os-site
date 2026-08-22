@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIS-OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,440;9..144,520;9..144,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #F1F2EE;
+    --surface: #FFFFFF;
+    --surface-sunken: #E7E9E3;
+    --ink: #20241F;
+    --ink-soft: #55605A;
+    --ink-faint: #838C85;
+    --accent: #2B6E63;
+    --accent-ink: #16453D;
+    --accent-soft: #DCEAE6;
+    --rule: #D7D9D2;
+    --shadow: rgba(32, 36, 31, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14181A;
+      --surface: #1C2320;
+      --surface-sunken: #171D1A;
+      --ink: #ECEFEA;
+      --ink-soft: #A7B0A9;
+      --ink-faint: #6C766F;
+      --accent: #5FBBA9;
+      --accent-ink: #B7E6DB;
+      --accent-soft: #1E332F;
+      --rule: #2B322D;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #14181A;
+    --surface: #1C2320;
+    --surface-sunken: #171D1A;
+    --ink: #ECEFEA;
+    --ink-soft: #A7B0A9;
+    --ink-faint: #6C766F;
+    --accent: #5FBBA9;
+    --accent-ink: #B7E6DB;
+    --accent-soft: #1E332F;
+    --rule: #2B322D;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-ink); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, .navlink:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 5rem;
+  }
+
+  header.hero {
+    margin-bottom: 3rem;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    padding: 0.35em 0.75em;
+    border-radius: 999px;
+    margin-bottom: 1.4rem;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 560;
+    font-size: clamp(2.4rem, 5vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.55rem;
+    text-wrap: balance;
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 1.8rem;
+    text-wrap: balance;
+  }
+
+  nav.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .navlink {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 0.45em 0.9em;
+    border-radius: 7px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .navlink:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+  section { margin-top: 3.4rem; }
+
+  section > h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 520;
+    font-size: 1.5rem;
+    margin: 0 0 1rem;
+    letter-spacing: -0.005em;
+  }
+
+  section > p { margin: 0 0 1rem; max-width: 66ch; }
+  section > p:last-child { margin-bottom: 0; }
+
+  .rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 3.4rem 0 0;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+    font-size: 0.94rem;
+  }
+
+  th {
+    text-align: left;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface-sunken);
+  }
+
+  td {
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    color: var(--ink);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  td.scope {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.85rem;
+    color: var(--accent-ink);
+    white-space: nowrap;
+  }
+
+  td.why { color: var(--ink-soft); }
+
+  .policy-block {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 2rem clamp(1.25rem, 4vw, 2.4rem);
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+
+  .policy-block h3 {
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin: 1.7rem 0 0.5rem;
+  }
+
+  .policy-block h3:first-child { margin-top: 0; }
+  .policy-block p { margin: 0 0 0.9rem; max-width: 66ch; }
+  .policy-block p:last-child { margin-bottom: 0; }
+
+  .meta-line {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    margin: 0 0 1.6rem;
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+
+  footer a { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero" id="top">
+    <span class="eyebrow">Personal automation &middot; single user</span>
+    <h1>AIS-OS</h1>
+    <p class="tagline">A personal operating system Michael Shepherd built and runs for himself &mdash; scheduling, files, and content, automated. Nobody else uses it.</p>
+    <nav class="jump" aria-label="Page sections">
+      <a class="navlink" href="#overview">Overview</a>
+      <a class="navlink" href="#access">What it connects to</a>
+      <a class="navlink" href="#privacy">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <section id="overview">
+    <h2>What this is</h2>
+    <p>AIS-OS is a personal software project, not a company and not a public product. Michael built it to automate work he was already doing by hand: drafting fitness-app content, tracking a student nonprofit chapter's outreach, keeping a run club and a class schedule straight. It reaches a handful of Google services to do that work, entirely inside his own account.</p>
+    <p>It has exactly one user &mdash; Michael, signed in with his own Google login. Nobody else can authorize it, and no other Google account's data ever passes through it.</p>
+  </section>
+
+  <section id="access">
+    <h2>What it connects to</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Google service</th>
+            <th scope="col">What it can do</th>
+            <th scope="col">Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="scope">Calendar</td>
+            <td>Read and create events on Michael's own calendar</td>
+            <td class="why">Scheduling meetings, run club sessions, and school deadlines</td>
+          </tr>
+          <tr>
+            <td class="scope">Sheets</td>
+            <td>Create and edit spreadsheets in Michael's Drive</td>
+            <td class="why">Tracking sign-ups, outreach lists, and content calendars</td>
+          </tr>
+          <tr>
+            <td class="scope">Slides</td>
+            <td>Create and edit presentations in Michael's Drive</td>
+            <td class="why">Building meeting decks and recruitment materials</td>
+          </tr>
+          <tr>
+            <td class="scope">Drive</td>
+            <td>Read files Michael already owns; upload files it creates</td>
+            <td class="why">Pulling reference material from past work; saving new decks and sheets back to his account</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="privacy">
+    <h2>Privacy Policy</h2>
+    <p class="meta-line">Last updated August 22, 2026</p>
+    <div class="policy-block">
+      <h3>What we collect</h3>
+      <p>Only the Google account data listed in the table above, and only at the moment Michael actively asks AIS-OS to do something &mdash; "put this on my calendar," "build me a slide deck." There is no background collection and no tracking between requests.</p>
+
+      <h3>How it's used</h3>
+      <p>Solely to carry out the specific action requested. It is never used to train a model, never analyzed for advertising, and never combined with data from any other source or account.</p>
+
+      <h3>Where it lives</h3>
+      <p>Anything read or created stays inside Michael's own Google account. AIS-OS keeps no separate database or copy of it.</p>
+
+      <h3>Sharing</h3>
+      <p>None. No third party, data broker, or advertiser ever receives this data, under any circumstance.</p>
+
+      <h3>Retention</h3>
+      <p>Nothing is retained beyond the single request being carried out. An access token is cached locally so Michael isn't re-authenticating on every use; it can be revoked at any time (see below).</p>
+
+      <h3>Your control</h3>
+      <p>Access can be revoked at any time from <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account &rarr; Security &rarr; Third-party access</a>.</p>
+
+      <h3>Changes to this policy</h3>
+      <p>If this policy changes, the date at the top of this section will update accordingly.</p>
+
+      <h3>Contact</h3>
+      <p>Questions about this policy or this app's data use: <a href="mailto:mshepherd52805@gmail.com">mshepherd52805@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>AIS-OS &middot; personal project, not a commercial product</span>
+    <a href="mailto:mshepherd52805@gmail.com">mshepherd52805@gmail.com</a>
+  </footer>
+
+</div>
+</body>
+</html>
